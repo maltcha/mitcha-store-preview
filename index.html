@@ -10,79 +10,495 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
-  <script src="./appearance.js"></script>
+  <style>
+    :root {
+      --bg: #fdf6f8;
+      --cream: #fffdf9;
+      --matcha: #5a7d5c;
+      --matcha-dark: #3f5c41;
+      --matcha-soft: #e7f0e4;
+      --strawberry: #e07a96;
+      --strawberry-soft: #fde8ef;
+      --strawberry-border: #f5c9d7;
+      --ink: #382c31;
+      --muted: #7d6d73;
+      --line: #eedce2;
+      --shadow: 0 14px 34px rgba(90, 62, 74, 0.08);
+      --font-display: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      background-image: radial-gradient(var(--strawberry-border) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font-sans); cursor: pointer; }
+    img { max-width: 100%; height: auto; }
+
+    h1, h2, h3, h4, .brand-name, .modal-head h3, .dot-card h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .wrap { width: min(1040px, calc(100% - 24px)); margin: 0 auto; }
+
+    .topline {
+      background: var(--matcha-soft);
+      color: var(--matcha-dark);
+      text-align: center;
+      padding: 7px 12px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #d7e5d2;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img, header img {
+      width: 42px !important;
+      height: 42px !important;
+      max-width: 42px !important;
+      object-fit: contain;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      background: var(--strawberry-soft);
+      padding: 4px;
+      border: 1px solid var(--strawberry-border);
+    }
+    .brand-name { font-size: 17px; color: var(--matcha-dark); line-height: 1.1; }
+    .brand-tag { font-size: 10px; color: var(--muted); }
+
+    .navlinks { display: flex; align-items: center; gap: 6px; }
+    .navlinks a { padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .navlinks a.active, .navlinks a:hover { background: var(--matcha-soft); color: var(--matcha-dark); }
+    .navright { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--matcha); color: #fff; }
+    .btn-berry { background: var(--strawberry); color: #fff; }
+    .btn-soft { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .mobile-prod-btn { display: none; }
+
+    .cart-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--strawberry-soft);
+      border: 1px solid var(--strawberry-border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      background: var(--strawberry);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    .main-sheet {
+      margin: 24px 0 30px;
+      background: var(--cream);
+      border: 2px solid var(--strawberry-border);
+      border-radius: 26px;
+      padding: 24px 18px 28px;
+      box-shadow: var(--shadow);
+    }
+    .sheet-tape {
+      display: inline-block;
+      background: var(--matcha-soft);
+      color: var(--matcha-dark);
+      border: 1px solid #c9dec3;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1.5px dashed var(--line);
+    }
+    .hero-badge {
+      display: inline-flex;
+      background: var(--strawberry-soft);
+      color: #b85472;
+      border: 1px solid var(--strawberry-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .hero-top h1 { margin: 10px 0 8px; font-size: 32px; line-height: 1.12; }
+    .hero-top h1 span { color: var(--matcha); }
+    .hero-top p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .hero-mascot-box {
+      background: linear-gradient(150deg, var(--strawberry-soft), var(--matcha-soft));
+      border: 1px solid var(--strawberry-border);
+      border-radius: 22px;
+      padding: 16px;
+      text-align: center;
+    }
+    .hero-mascot-box img { max-width: 210px; width: 100%; display: block; margin: 0 auto 8px; }
+    .hero-mascot-label {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--matcha-dark);
+    }
+
+    .quick-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+    .quick-tab { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 12px; font-weight: 700; }
+
+    .section { margin-top: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .section-head h2 { margin: 0; font-size: 20px; color: var(--matcha-dark); }
+    .section-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .small-link { font-size: 12px; font-weight: 700; color: var(--strawberry); }
+
+    .categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .cat { display: flex; align-items: center; gap: 8px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; font-size: 13px; }
+    .cat-icon { font-size: 18px; }
+
+    .dot-card { background: #fff; border: 1.5px solid var(--strawberry-border); border-radius: 20px; padding: 18px; }
+    .dot-card-tape { display: inline-block; background: var(--matcha-soft); color: var(--matcha-dark); border-radius: 999px; padding: 2px 10px; font-size: 10px; font-weight: 800; margin-bottom: 8px; }
+    .dot-card h3 { margin: 0 0 10px; font-size: 17px; }
+    .dot-row { display: flex; align-items: baseline; gap: 8px; margin: 8px 0; font-size: 13px; }
+    .dot-row .dots { flex: 1; border-bottom: 1.5px dotted var(--strawberry-border); min-width: 14px; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .product-card {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(90, 62, 74, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .product-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .product-icon { color: var(--strawberry); font-size: 13px; font-weight: 800; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--matcha-soft);
+      color: var(--matcha-dark);
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+    .product-card h3 { margin: 0; font-size: 14px; line-height: 1.25; color: var(--ink); }
+    .muted { color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .price { font-weight: 800; font-size: 12px; color: var(--matcha-dark); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .card-actions .btn { padding: 8px 6px; font-size: 10px; white-space: nowrap; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(56, 44, 49, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: min(500px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--cream);
+      border: 2px solid var(--strawberry-border);
+      border-radius: 24px;
+      padding: 18px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .modal-head h3 { margin: 0; font-size: 19px; }
+    .close { border: 1px solid var(--line); background: #fff; width: 32px; height: 32px; border-radius: 999px; font-size: 18px; line-height: 1; }
+
+    .reg-section {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1.5px solid var(--strawberry-border);
+    }
+    .reg-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--matcha-dark);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .reg-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .reg-list ul {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 3px;
+      color: var(--muted);
+    }
+    .reg-bullets { list-style: disc; gap: 5px; color: var(--muted); }
+
+    .notes-box { margin: 12px 0 14px; padding: 12px; border-radius: 16px; background: #fff8fa; border: 1.5px solid var(--strawberry-border); }
+    .notes-box-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--strawberry-border); font-size: 11px; font-weight: 800; color: #b85472; }
+    .notes-badge { background: var(--strawberry); color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 9px; letter-spacing: 0.4px; }
+    .notes-list { margin: 0; padding-left: 16px; display: grid; gap: 5px; font-size: 12px; color: var(--ink); }
+
+    .plan-section-label { font-size: 12px; font-weight: 800; color: var(--matcha-dark); margin: 12px 0 8px; }
+    .plan-group { border: 1px solid var(--line); border-radius: 14px; background: #fff; margin-bottom: 8px; overflow: hidden; }
+    .plan-group-header { width: 100%; border: 0; background: var(--matcha-soft); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; color: var(--matcha-dark); font-weight: 800; font-size: 12px; }
+    .plan-group-count { display: block; font-size: 10px; font-weight: 600; color: var(--muted); }
+    .plan-group-body { display: none; padding: 6px; }
+    .plan-group.open .plan-group-body { display: grid; gap: 6px; }
+    .plan-duration-row { width: 100%; border: 1px solid var(--line); background: var(--cream); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .plan-duration-price { font-weight: 800; color: var(--matcha-dark); }
+    .hint { font-size: 11px; color: var(--muted); margin: 10px 0 0; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(12px);
+      z-index: 95;
+      background: var(--matcha-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s ease;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { text-align: center; padding: 18px 12px 8px; font-size: 12px; color: var(--muted); }
+    footer strong { display: block; font-size: 15px; color: var(--matcha-dark); }
+
+.mobilebar {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 90;
+
+  width: min(430px, calc(100% - 28px));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  gap: 4px;
+
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 24px;
+
+  background: rgba(255, 253, 249, 0.62);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+
+  box-shadow:
+    0 10px 30px rgba(90, 62, 74, 0.14),
+    0 3px 8px rgba(90, 62, 74, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.mobilebar a {
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  border-radius: 17px;
+  color: rgba(125, 109, 115, 0.85);
+  font-size: 10px;
+  font-weight: 700;
+
+  transition: 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobilebar a span {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.mobilebar a.active {
+  color: var(--matcha-dark);
+  background: rgba(231, 240, 228, 0.75);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.mobilebar a:active {
+  transform: scale(0.93);
+}
+
+.mobilebar a b {
+  position: absolute;
+  margin-left: 30px;
+  margin-top: -28px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+
+  border-radius: 999px;
+  background: var(--strawberry);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+    @media (max-width: 768px) {
+      .navlinks, .nav-cta { display: none; }
+      .mobile-prod-btn { display: inline-flex; padding: 7px 11px; font-size: 11px; }
+    }
+    @media (min-width: 769px) {
+      .hero-top { grid-template-columns: 1.2fr 0.8fr; }
+      .categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    }
+  </style>
 </head>
 <body>
 
-  <header class="store-header">
+  <div class="topline">୨୧ A LITTLE SOMETHING JUST FOR YOU · OPEN 07.00–00.00 WIB ୨୧</div>
+
+  <header>
     <div class="wrap nav">
       <a class="brand" href="./index.html">
-        <img src="./assets/mascot.png" alt="">
-        <span><span class="brand-name">Mitcha Store</span><span class="brand-tag">Chosen By You ♡</span></span>
+        <img src="./mascot.png" alt="Mitcha Store">
+        <span>
+          <span class="brand-name" style="display:block">Mitcha Store</span>
+          <span class="brand-tag" style="display:block">Chosen By You ♡</span>
+        </span>
       </a>
-      <nav class="navlinks" aria-label="Navigasi utama">
-        <a href="./index.html" class="active" aria-current="page">Home</a>
+
+      <nav class="navlinks">
+        <a class="active" href="./index.html">Home</a>
         <a href="./produk.html">Pricelist</a>
-        <a href="./index.html#cara-order">Cara Order</a>
+        <a href="#cara-order">How to Order</a>
+        <a href="#review-links">Review</a>
       </nav>
+
       <div class="navright">
-        <button type="button" class="menu-button" id="openMenu" aria-label="Buka menu" aria-controls="storeMenu" aria-expanded="false"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <a class="btn btn-primary nav-cta" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat Admin ↗</a>
+        <a class="btn btn-soft mobile-prod-btn" href="./produk.html">Produk</a>
+        <a class="cart-link" href="./cart.html">🛒 <span class="count" data-cart-count>0</span></a>
       </div>
     </div>
   </header>
-  <dialog id="storeMenu" class="store-drawer" aria-labelledby="drawerTitle">
-    <div class="drawer-head">
-      <div class="drawer-brand"><img src="./assets/mascot.png" alt=""><div><strong id="drawerTitle">Mitcha Store</strong><span>Chosen By You ♡</span></div></div>
-      <button type="button" id="closeMenu" class="menu-button" aria-label="Tutup menu"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    </div>
-    <div class="drawer-content">
-      <section class="drawer-section" aria-label="Navigasi">
-        <a class="drawer-row" href="./index.html"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Homepage</span><span class="drawer-arrow">›</span></a>
-        <a class="drawer-row" href="./produk.html"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg></span><span>Pricelist</span><span class="drawer-arrow">›</span></a>
-        <a class="drawer-row" href="./cart.html"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11.4l2-7H6"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg></span><span>Keranjang</span><span class="drawer-arrow">›</span></a>
-        <a class="drawer-row" href="./pesanan.html"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 9-5 9 5v9l-9 5-9-5V8Zm0 0 9 5 9-5m-9 5v9m-4.5-16.5 9 5"/></svg></span><span>Riwayat Pesanan</span><span class="drawer-arrow">›</span></a>
-        <a class="drawer-row" href="./index.html#cara-order"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1Zm-1 13a3 3 0 0 1 3-3h12M9 8h6"/></svg></span><span>Cara Order</span><span class="drawer-arrow">›</span></a>
-        <a class="drawer-row" href="./index.html#regulasi"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1Zm-1 13a3 3 0 0 1 3-3h12M9 8h6"/></svg></span><span>Regulasi &amp; Garansi</span><span class="drawer-arrow">›</span></a>
-        <a class="drawer-row" href="./index.html#review-links"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span>Testimoni</span><span class="drawer-arrow">›</span></a>
-      </section>
-      <section class="drawer-section">
-        <h2>Perlu Bantuan?</h2>
-        <p class="drawer-caption">Customer Service</p>
-        <a class="drawer-row" href="https://wa.me/628881780693" target="_blank" rel="noopener"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L4 21l1.5-4.6a8.5 8.5 0 1 1 15-4.9Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>WhatsApp</span><span class="drawer-arrow">›</span></a>
-        <a class="drawer-row" href="https://x.com/seontuh" target="_blank" rel="noopener"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l10 16h-4L5 4Zm14 0L5 20"/></svg></span><span>X / Twitter</span><span class="drawer-arrow">›</span></a>
-      </section>
-      <section class="drawer-section">
-        <h2>Pengaturan</h2>
-        <label class="drawer-row toggle-row"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg></span><span>Mode Gelap</span><input id="darkModeToggle" class="switch" type="checkbox"></label>
-        <label class="drawer-row toggle-row"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg></span><span>Animasi</span><input id="motionToggle" class="switch" type="checkbox"></label>
-      </section>
-    </div>
-  </dialog>
 
   <main class="wrap">
     <div class="main-sheet">
+      <span class="sheet-tape">✿ MITCHA STORE · OPEN 07.00–00.00 WIB ✿</span>
 
       <section class="hero-top" id="home">
-        <div class="hero-copy">
-          <span class="welcome-label">Welcome to Mitcha Store</span>
-          <h1>Little treats, <span>big smiles.</span></h1>
-          <p>Pilih layanan digital favoritmu dan order dengan mudah.</p>
+        <div>
+          <span class="hero-badge">🍓 Matcha &amp; Berry Digital Corner</span>
+          <h1>Choose your <span>favorite treats</span> today.</h1>
+          <p>Pilih kategori atau paket layanan digital yang kamu mau, cek stok ke admin, lalu lanjutkan order dengan mudah.</p>
+          <div class="hero-actions">
+            <button class="btn btn-soft" type="button" id="openRegulations">Regulasi &amp; Garansi</button>
+          </div>
         </div>
         <div class="hero-mascot-box">
-          <img src="./assets/mascot.png" alt="Maskot Mitcha Store">
+          <img src="./mascot.png" alt="Maskot Mitcha Store">
+          <span class="hero-mascot-label">Sweet Service • Chosen By You ♡</span>
         </div>
       </section>
 
-      <div class="home-shortcuts">
-        <a class="shortcut shortcut-primary" href="./produk.html">
-          <span class="shortcut-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg></span>
-          <span><strong>Pricelist</strong><small>Lihat semua produk &amp; paket</small></span><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </a>
-        <button type="button" class="shortcut" id="openRegulations">
-          <span class="shortcut-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1Zm-1 13a3 3 0 0 1 3-3h12M9 8h6"/></svg></span><span><strong>Regulasi &amp; Garansi</strong><small>Ketentuan sebelum order</small></span><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </button>
+      <div class="quick-tabs">
+        <a class="quick-tab" href="#categories">♡ Kategori</a>
+        <a class="quick-tab" href="#popular">✦ Menu Pilihan</a>
+        <a class="quick-tab" href="#cara-order">✦ Cara Order</a>
+        <a class="quick-tab" href="#review-links">🎀 Testimoni &amp; Contact</a>
       </div>
-      <span id="regulasi" class="anchor-marker" aria-hidden="true"></span>
 
       <section class="section" id="categories">
         <div class="section-head">
@@ -90,7 +506,7 @@
             <h2>Pilih Kategori</h2>
             <p>Langsung masuk ke katalog sesuai kebutuhanmu.</p>
           </div>
-
+          <a class="small-link" href="./produk.html">Semua Produk ↗</a>
         </div>
         <div class="categories">
           <a class="cat" href="./produk.html?category=Streaming"><span class="cat-icon">📺</span><b>Streaming</b></a>
@@ -105,13 +521,15 @@
       <section class="section" id="popular">
         <div class="section-head">
           <div>
-            <h2>Menu Pilihan</h2>
+            <h2>Pricelist &amp; Menu Pilihan</h2>
             <p>Konfirmasi stok dan harga akhir ke admin sebelum pembayaran.</p>
           </div>
-
+          <a class="small-link" href="./produk.html">Buka Katalog ↗</a>
         </div>
         <div class="dot-card">
+          <span class="dot-card-tape">✿ INFO SINGKAT</span>
           <h3>Catatan Sebelum Order</h3>
+          <div class="dot-row"><span>Jam operasional</span><span class="dots"></span><b>07.00–00.00 WIB</b></div>
           <div class="dot-row"><span>Estimasi proses</span><span class="dots"></span><b>Maks. 30–45 mnt</b></div>
           <div class="dot-row"><span>Cek stok &amp; harga</span><span class="dots"></span><b>Via WhatsApp</b></div>
         </div>
@@ -132,7 +550,7 @@
         </div>
       </section>
 
-      <section class="section review-section" id="review-links">
+      <section class="section" id="review-links">
         <div class="section-head">
           <div>
             <h2>Testimoni &amp; Contact</h2>
@@ -140,16 +558,14 @@
           </div>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat Admin (WA) ↗</a>
+          <a class="btn btn-soft" href="https://pasteboard.sbs/p/maltcha/chosenbyyou" target="_blank" rel="noopener">Honest Review ↗</a>
           <a class="btn btn-berry" href="https://t.me/chaxium" target="_blank" rel="noopener">Testimoni (Telegram) ↗</a>
-          <a class="btn btn-soft" href="https://padlet.com/mitchastore/chosen-by-you-s023dhsyix7svmnco8vw" target="_blank" rel="noopener">Honest Review (Padlet) ↗</a>
-          <a class="btn btn-soft" href="https://x.com/seontuh" target="_blank" rel="noopener">X / Twitter ↗</a>
         </div>
       </section>
     </div>
   </main>
 
-  <div id="regulationsModal" class="modal" role="dialog" aria-modal="true" aria-label="Regulasi dan Garansi">
+  <div id="regulationsModal" class="modal">
     <div class="modal-box">
       <div class="modal-head">
         <h3>Regulasi &amp; Garansi</h3>
@@ -196,7 +612,7 @@
     </div>
   </div>
 
-  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+  <div class="modal" id="productModal">
     <div class="modal-box">
       <div class="modal-head">
         <h3 id="modalProductName">Detail Produk</h3>
@@ -215,11 +631,11 @@
     made with love &amp; a little bow · © Mitcha Store
   </footer>
 
-  <nav class="mobilebar" aria-label="Navigasi cepat">
-    <a href="./index.html" class="active" aria-current="page"><span class="nav-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Homepage</span></a>
-    <a href="./cart.html"><span class="nav-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11.4l2-7H6"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg><b data-cart-count>0</b></span><span>Cart</span></a>
-    <a href="https://wa.me/628881780693" target="_blank" rel="noopener"><span class="nav-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L4 21l1.5-4.6a8.5 8.5 0 1 1 15-4.9Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>Contact Admin</span></a>
-    <a href="./index.html#review-links"><span class="nav-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span>Testimoni</span></a>
+  <nav class="mobilebar" aria-label="Navigasi bawah">
+    <a class="active" href="./index.html"><span>⌂</span>Homepage</a>
+    <a href="./cart.html"><span>🛒</span>Cart <b data-cart-count>0</b></a>
+    <a href="https://wa.me/628881780693" target="_blank" rel="noopener"><span>☏</span>Contact Admin</a>
+    <a href="https://t.me/chaxium" target="_blank" rel="noopener"><span>☆</span>Testimoni</a>
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
