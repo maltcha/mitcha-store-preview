@@ -7,251 +7,63 @@
   <meta name="description" content="Keranjang — Mitcha Store.">
   <title>Cart — Mitcha Store ♡</title>
   <link rel="stylesheet" href="./style.css">
-  <style>
-    :root {
-      --bg: #fdf6f8;
-      --cream: #fffdf9;
-      --matcha: #5a7d5c;
-      --matcha-dark: #3f5c41;
-      --matcha-soft: #e7f0e4;
-      --strawberry: #e07a96;
-      --strawberry-soft: #fde8ef;
-      --strawberry-border: #f5c9d7;
-      --ink: #382c31;
-      --muted: #7d6d73;
-      --line: #eedce2;
-      --shadow: 0 14px 34px rgba(90, 62, 74, 0.08);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 14px/1.6 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    /* Kunci ukuran maskot agar tidak pernah raksasa */
-    .brand img,
-    header img {
-      width: 42px !important;
-      height: 42px !important;
-      max-width: 42px !important;
-      object-fit: contain;
-      border-radius: 14px;
-      background: var(--strawberry-soft);
-      padding: 4px;
-      border: 1px solid var(--strawberry-border);
-      flex: 0 0 auto;
-    }
-
-    .wrap {
-      width: min(1040px, calc(100% - 28px));
-      margin: 0 auto;
-    }
-
-    .topline {
-      background: var(--matcha-soft);
-      color: var(--matcha-dark);
-      text-align: center;
-      padding: 7px 12px;
-      font-size: 10px;
-      font-weight: 800;
-      border-bottom: 1px solid #d7e5d2;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 253, 249, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-name { font-weight: 700; font-size: 18px; color: var(--matcha-dark); line-height: 1.1; }
-    .brand-tag { font-size: 10px; color: var(--muted); }
-    .navlinks { display: flex; gap: 6px; }
-    .navlinks a { padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--muted); }
-    .navlinks a:hover { background: var(--matcha-soft); color: var(--matcha-dark); }
-    .navright { display: flex; align-items: center; gap: 8px; }
-
-    .btn {
-      border: 0;
-      border-radius: 99px;
-      padding: 10px 16px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--matcha); color: #fff; }
-    .cart-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--strawberry-soft);
-      border: 1px solid var(--strawberry-border);
-      border-radius: 99px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .count {
-      display: inline-grid;
-      place-items: center;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 5px;
-      background: var(--strawberry);
-      color: #fff;
-      border-radius: 99px;
-      font-size: 10px;
-    }
-
-    .cart-sheet {
-      margin: 22px 0 28px;
-      background: var(--cream);
-      border: 2px solid var(--strawberry-border);
-      border-radius: 26px;
-      padding: 20px 16px 24px;
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 16px;
-    }
-
-    .cart-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1.5px dashed var(--line);
-      padding-bottom: 12px;
-    }
-    .cart-head h1 { margin: 0; font-size: 26px; line-height: 1.15; color: var(--matcha-dark); }
-    .cart-head p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
-    .small-link { font-size: 12px; font-weight: 700; color: var(--strawberry); white-space: nowrap; }
-
-    .cart-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 820px) {
-      .cart-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
-    }
-
-    .panel {
-      background: #fff;
-      border: 1.5px solid var(--line);
-      border-radius: 20px;
-      padding: 16px;
-    }
-    .cart-section-title { margin: 0 0 10px; font-size: 17px; color: var(--matcha-dark); }
-
-    .empty {
-      text-align: center;
-      padding: 24px 14px;
-      border: 1.5px dashed var(--strawberry-border);
-      border-radius: 16px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .sum-line { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; }
-    .sum-total { border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 10px; font-size: 15px; }
-    .hint { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
-
-    .checkout-form { display: grid; gap: 12px; margin-top: 12px; }
-    .checkout-form label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; }
-    .checkout-form input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--strawberry-border);
-      background: #fff;
-      color: var(--ink);
-      font-size: 13px;
-    }
-    #checkoutBtn { width: 100%; padding: 13px 18px; font-size: 13px; }
-
-    footer { text-align: center; padding: 16px 12px 8px; font-size: 12px; color: var(--muted); }
-    footer strong { display: block; font-size: 15px; color: var(--matcha-dark); }
-
-    .mobilebar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 90;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: rgba(255, 253, 249, 0.96);
-      border-top: 1px solid var(--line);
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-    }
-    .mobilebar a {
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 10px; font-weight: 700; color: var(--muted);
-    }
-    .mobilebar a.active { color: var(--matcha-dark); }
-    .mobilebar a b {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
-      background: var(--strawberry-soft); color: #b85472; font-size: 10px; font-weight: 800;
-    }
-
-    @media (max-width: 768px) {
-      .navlinks, .nav-cta { display: none; }
-    }
-  </style>
+  <script src="./appearance.js"></script>
 </head>
 <body>
 
-  <div class="topline">୨୧ A LITTLE SOMETHING JUST FOR YOU · OPEN 07.00–00.00 WIB ୨୧</div>
-
-  <header>
+  <header class="store-header">
     <div class="wrap nav">
       <a class="brand" href="./index.html">
-        <img src="./assets/mascot.png" alt="Mitcha Store">
-        <span>
-          <span class="brand-name" style="display:block">Mitcha Store</span>
-          <span class="brand-tag" style="display:block">your tiny corner of digital happiness ♡</span>
-        </span>
+        <img src="./assets/mascot.png" alt="">
+        <span><span class="brand-name">Mitcha Store</span><span class="brand-tag">Chosen By You ♡</span></span>
       </a>
-
-      <nav class="navlinks">
+      <nav class="navlinks" aria-label="Navigasi utama">
         <a href="./index.html">Home</a>
-        <a href="./produk.html">Products</a>
-        <a href="./index.html#cara-order">How to order</a>
-        <a href="./index.html#review-links">Review</a>
+        <a href="./produk.html">Pricelist</a>
+        <a href="./index.html#cara-order">Cara Order</a>
       </nav>
-
       <div class="navright">
-        <a class="btn btn-primary nav-cta" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat admin ♡</a>
-        <a class="cart-link" href="./cart.html">♡ Cart <span class="count" data-cart-count>0</span></a>
+        <button type="button" class="menu-button" id="openMenu" aria-label="Buka menu" aria-controls="storeMenu" aria-expanded="false"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div>
     </div>
   </header>
+  <dialog id="storeMenu" class="store-drawer" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div class="drawer-brand"><img src="./assets/mascot.png" alt=""><div><strong id="drawerTitle">Mitcha Store</strong><span>Chosen By You ♡</span></div></div>
+      <button type="button" id="closeMenu" class="menu-button" aria-label="Tutup menu"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer-content">
+      <section class="drawer-section" aria-label="Navigasi">
+        <a class="drawer-row" href="./index.html"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Homepage</span><span class="drawer-arrow">›</span></a>
+        <a class="drawer-row" href="./produk.html"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg></span><span>Pricelist</span><span class="drawer-arrow">›</span></a>
+        <a class="drawer-row" href="./cart.html"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11.4l2-7H6"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg></span><span>Keranjang</span><span class="drawer-arrow">›</span></a>
+        <a class="drawer-row" href="./pesanan.html"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 9-5 9 5v9l-9 5-9-5V8Zm0 0 9 5 9-5m-9 5v9m-4.5-16.5 9 5"/></svg></span><span>Riwayat Pesanan</span><span class="drawer-arrow">›</span></a>
+        <a class="drawer-row" href="./index.html#cara-order"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1Zm-1 13a3 3 0 0 1 3-3h12M9 8h6"/></svg></span><span>Cara Order</span><span class="drawer-arrow">›</span></a>
+        <a class="drawer-row" href="./index.html#regulasi"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a3 3 0 0 1-3-3V5a1 1 0 0 1 1-1Zm-1 13a3 3 0 0 1 3-3h12M9 8h6"/></svg></span><span>Regulasi &amp; Garansi</span><span class="drawer-arrow">›</span></a>
+        <a class="drawer-row" href="./index.html#review-links"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span>Testimoni</span><span class="drawer-arrow">›</span></a>
+      </section>
+      <section class="drawer-section">
+        <h2>Perlu Bantuan?</h2>
+        <p class="drawer-caption">Customer Service</p>
+        <a class="drawer-row" href="https://wa.me/628881780693" target="_blank" rel="noopener"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L4 21l1.5-4.6a8.5 8.5 0 1 1 15-4.9Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>WhatsApp</span><span class="drawer-arrow">›</span></a>
+        <a class="drawer-row" href="https://x.com/seontuh" target="_blank" rel="noopener"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l10 16h-4L5 4Zm14 0L5 20"/></svg></span><span>X / Twitter</span><span class="drawer-arrow">›</span></a>
+      </section>
+      <section class="drawer-section">
+        <h2>Pengaturan</h2>
+        <label class="drawer-row toggle-row"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></svg></span><span>Mode Gelap</span><input id="darkModeToggle" class="switch" type="checkbox"></label>
+        <label class="drawer-row toggle-row"><span class="drawer-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg></span><span>Animasi</span><input id="motionToggle" class="switch" type="checkbox"></label>
+      </section>
+    </div>
+  </dialog>
 
   <main class="wrap">
     <section class="cart-sheet">
       <div class="cart-head">
         <div>
-          <h1>My Shopping Bag</h1>
-          <p>A little something picked just for you.</p>
+          <h1>Keranjang</h1>
+          <p>Periksa paket dan jumlah sebelum menghubungi admin.</p>
         </div>
-        <a class="small-link" href="./produk.html">+ Add more</a>
+        <a class="small-link" href="./produk.html">+ Tambah produk</a>
       </div>
 
       <div class="cart-grid">
@@ -263,18 +75,22 @@
         </div>
 
         <aside class="panel">
-          <h2 class="cart-section-title">Order Summary ♡</h2>
+          <h2 class="cart-section-title">Ringkasan Order</h2>
           <div class="sum-line sum-total">
             <span>Total katalog</span>
             <b id="cartTotal">Rp 0</b>
           </div>
           <p class="hint">Harga akhir dan ketersediaan stok akan dikonfirmasi admin sebelum pembayaran.</p>
 
-          <h2 class="cart-section-title" style="margin-top:16px">Your Details ♡</h2>
-          <form class="checkout-form" onsubmit="event.preventDefault(); checkout();">
+          <h2 class="cart-section-title" style="margin-top:16px">Form Order</h2>
+          <form class="checkout-form" id="checkoutForm">
             <label>
               Nama
               <input id="customerName" type="text" placeholder="Nama kamu" required>
+            </label>
+            <label>
+              No. WhatsApp (opsional)
+              <input id="customerWhatsapp" type="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">
             </label>
             <label>
               Device Login + merek
@@ -284,11 +100,11 @@
               Lokasi (Kota)
               <input id="customerCity" type="text" placeholder="Kota tempat tinggal" required>
             </label>
-            <button id="checkoutBtn" class="btn btn-primary" type="button">Proceed to Checkout ↗</button>
+            <button id="checkoutBtn" class="btn btn-primary" type="submit">Pesan di WhatsApp ↗</button>
           </form>
 
           <p class="hint" style="margin-top:10px">
-            Detail pesanan akan dikirim langsung ke admin Mitcha Store via WhatsApp. Thank you, lovely! ♡
+            Form order akan dibuka di WhatsApp untuk dikirim ke admin.
           </p>
         </aside>
       </div>
@@ -300,11 +116,11 @@
     made with love &amp; a little matcha · © Mitcha Store
   </footer>
 
-  <nav class="mobilebar">
-    <a href="./index.html"><span>⌂</span>Home</a>
-    <a href="./produk.html"><span>♡</span>Products</a>
-    <a class="active" href="./cart.html"><span>🛒</span>Cart <b data-cart-count>0</b></a>
-    <a href="./pesanan.html"><span>📦</span>Orders</a>
+  <nav class="mobilebar" aria-label="Navigasi cepat">
+    <a href="./index.html"><span class="nav-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Homepage</span></a>
+    <a href="./cart.html" class="active" aria-current="page"><span class="nav-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11.4l2-7H6"/><circle cx="9" cy="20" r="1.35"/><circle cx="18" cy="20" r="1.35"/></svg><b data-cart-count>0</b></span><span>Cart</span></a>
+    <a href="https://wa.me/628881780693" target="_blank" rel="noopener"><span class="nav-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.7-.8L4 21l1.5-4.6a8.5 8.5 0 1 1 15-4.9Z"/><path d="M8 11h8M8 14h5"/></svg></span><span>Contact Admin</span></a>
+    <a href="./index.html#review-links"><span class="nav-icon"><svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span>Testimoni</span></a>
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

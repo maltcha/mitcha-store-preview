@@ -215,7 +215,7 @@ function showProduct(id) {
     return;
   }
 
-  const grouped = {};
+  const grouped = Object.create(null);
   list.forEach((x, i) => {
     const plan = getPackagePlan(x);
     if (!grouped[plan]) grouped[plan] = [];
@@ -226,7 +226,7 @@ function showProduct(id) {
     const items = grouped[plan];
     return `
       <div class="plan-group ${gIdx === 0 ? 'open' : ''}">
-        <button type="button" class="plan-group-header" data-toggle-plan>
+        <button type="button" class="plan-group-header" data-toggle-plan aria-expanded="${gIdx === 0}">
           <span>
             <span class="plan-group-title">${esc(plan)}</span>
             <span class="plan-group-count">${items.length} pilihan durasi</span>
@@ -326,6 +326,8 @@ async function renderFeatured() {
   if (!productsCache.length) productsCache = await fetchProducts();
   if (productsCache.length) {
     el.innerHTML = productsCache.slice(0, 4).map(productCard).join('');
+  } else {
+    el.innerHTML = '<div class="empty">Menu pilihan belum tersedia. <a class="small-link" href="./produk.html">Buka katalog</a></div>';
   }
 }
 
@@ -393,6 +395,7 @@ function checkout() {
   if (!c.length) return showToast('Keranjang masih kosong yaa ♡');
 
   const name = document.getElementById('customerName')?.value.trim();
+  const whatsapp = document.getElementById('customerWhatsapp')?.value.trim() || '';
   const device = document.getElementById('customerDevice')?.value.trim();
   const city = document.getElementById('customerCity')?.value.trim();
 
@@ -406,7 +409,7 @@ function checkout() {
     return `${i + 1}. ${x.product}\n   Plan: ${getItemPlan(x)}\n   Durasi: ${getItemDuration(x)}\n   Jumlah: ${qty}\n   Subtotal: ${money((Number(x.price) || 0) * qty)}`;
   }).join('\n\n');
 
-  const msg = `୨୧ FORM ORDER MITCHA STORE ୨୧\n\nNama: ${name}\n\n${lines}\n\nTotal katalog: ${money(total)}\nDevice Login: ${device}\nLokasi (Kota): ${city}\n\nhaloo, kak cha! ^^ aku mau order nihh >< boleh bantu cek stocknya dulu? kalau masih ready, kabarin aku buat lanjut payment-nya, yaa. makasih banyak, kak! ♡`;
+  const msg = `୨୧ FORM ORDER MITCHA STORE ୨୧\n\nNama: ${name}${whatsapp ? `\nNo. WhatsApp: ${whatsapp}` : ''}\n\n${lines}\n\nTotal katalog: ${money(total)}\nDevice Login: ${device}\nLokasi (Kota): ${city}\n\nhaloo, kak cha! ^^ aku mau order nihh >< boleh bantu cek stocknya dulu? kalau masih ready, kabarin aku buat lanjut payment-nya, yaa. makasih banyak, kak! ♡`;
 
   const orders = read(ORDER_KEY);
   orders.unshift({
@@ -458,12 +461,19 @@ function renderOrders() {
 
 function setupRegulations() {
   const modal = document.getElementById('regulationsModal');
-  document.getElementById('openRegulations')?.addEventListener('click', () => modal?.classList.add('open'));
+  const open = () => modal?.classList.add('open');
+  const close = () => {
+    modal?.classList.remove('open');
+    if (location.hash === '#regulasi') history.replaceState(null, '', location.pathname + location.search);
+  };
+  document.getElementById('openRegulations')?.addEventListener('click', open);
+  const openFromHash = () => { if (location.hash === '#regulasi') open(); };
+  if (modal) { window.addEventListener('hashchange', openFromHash); openFromHash(); }
   document.querySelectorAll('[data-close-regulations]').forEach(b =>
-    b.addEventListener('click', () => modal?.classList.remove('open'))
+    b.addEventListener('click', close)
   );
   modal?.addEventListener('click', e => {
-    if (e.target === modal) modal.classList.remove('open');
+    if (e.target === modal) close();
   });
 }
 
@@ -477,7 +487,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('searchProduct')?.addEventListener('input', renderFiltered);
   document.getElementById('filterCategory')?.addEventListener('change', renderFiltered);
-  document.getElementById('checkoutBtn')?.addEventListener('click', checkout);
+  document.getElementById('checkoutForm')?.addEventListener('submit', e => { e.preventDefault(); checkout(); });
+  setupStoreMenu();
 
   document.addEventListener('click', e => {
     const actionBtn = e.target.closest('[data-action]');
@@ -490,7 +501,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const planHeader = e.target.closest('[data-toggle-plan]');
     if (planHeader) {
-      planHeader.closest('.plan-group')?.classList.toggle('open');
+      const expanded = planHeader.closest('.plan-group')?.classList.toggle('open');
+      planHeader.setAttribute('aria-expanded', String(!!expanded));
       return;
     }
 
@@ -508,9 +520,50 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       document.getElementById('regulationsModal')?.classList.remove('open');
+      if (location.hash === '#regulasi') history.replaceState(null, '', location.pathname + location.search);
       document.getElementById('productModal')?.classList.remove('open');
     }
   });
 
   window.addEventListener('storage', updateCounts);
 });
+
+// Shared navigation and preferences.
+function setupStoreMenu() {
+  const menu = document.getElementById('storeMenu');
+  const opener = document.getElementById('openMenu');
+  const closer = document.getElementById('closeMenu');
+  if (!menu || !opener) return;
+  opener.addEventListener('click', () => {
+    menu.showModal();
+    opener.setAttribute('aria-expanded', 'true');
+  });
+  closer?.addEventListener('click', () => menu.close());
+  menu.addEventListener('close', () => {
+    opener.setAttribute('aria-expanded', 'false');
+  });
+  menu.addEventListener('click', e => {
+    if (e.target.closest('a')) menu.close();
+    else if (e.target === menu) {
+      const rect = menu.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) menu.close();
+    }
+  });
+  const root = document.documentElement;
+  const dark = document.getElementById('darkModeToggle');
+  const animation = document.getElementById('motionToggle');
+  if (dark) {
+    dark.checked = root.dataset.theme === 'dark';
+    dark.addEventListener('change', () => {
+      root.dataset.theme = dark.checked ? 'dark' : 'light';
+      try { localStorage.setItem('mitcha_theme', root.dataset.theme); } catch {}
+    });
+  }
+  if (animation) {
+    animation.checked = root.dataset.motion !== 'off';
+    animation.addEventListener('change', () => {
+      root.dataset.motion = animation.checked ? 'on' : 'off';
+      try { localStorage.setItem('mitcha_motion', root.dataset.motion); } catch {}
+    });
+  }
+}
