@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fdf6f8">
+  <meta name="description" content="Mitcha Store — Chosen By You.">
+  <title>Mitcha Store — Chosen By You ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    :root {
+      --bg: #fdf6f8;
+      --cream: #fffdf9;
+      --matcha: #5a7d5c;
+      --matcha-dark: #3f5c41;
+      --matcha-soft: #e7f0e4;
+      --strawberry: #e07a96;
+      --strawberry-soft: #fde8ef;
+      --strawberry-border: #f5c9d7;
+      --ink: #382c31;
+      --muted: #7d6d73;
+      --line: #eedce2;
+      --shadow: 0 14px 34px rgba(90, 62, 74, 0.08);
+      --font-display: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      background-image: radial-gradient(var(--strawberry-border) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font-sans); cursor: pointer; }
+    img { max-width: 100%; height: auto; }
+
+    h1, h2, h3, h4, .brand-name, .modal-head h3, .dot-card h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .wrap { width: min(1040px, calc(100% - 24px)); margin: 0 auto; }
+
+    .topline {
+      background: var(--matcha-soft);
+      color: var(--matcha-dark);
+      text-align: center;
+      padding: 7px 12px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #d7e5d2;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img, header img {
+      width: 42px !important;
+      height: 42px !important;
+      max-width: 42px !important;
+      object-fit: contain;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      background: var(--strawberry-soft);
+      padding: 4px;
+      border: 1px solid var(--strawberry-border);
+    }
+    .brand-name { font-size: 17px; color: var(--matcha-dark); line-height: 1.1; }
+    .brand-tag { font-size: 10px; color: var(--muted); }
+
+    .navlinks { display: flex; align-items: center; gap: 6px; }
+    .navlinks a { padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .navlinks a.active, .navlinks a:hover { background: var(--matcha-soft); color: var(--matcha-dark); }
+    .navright { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--matcha); color: #fff; }
+    .btn-berry { background: var(--strawberry); color: #fff; }
+    .btn-soft { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .mobile-prod-btn { display: none; }
+
+    .cart-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--strawberry-soft);
+      border: 1px solid var(--strawberry-border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      background: var(--strawberry);
+      color: #fff;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    .main-sheet {
+      margin: 24px 0 30px;
+      background: var(--cream);
+      border: 2px solid var(--strawberry-border);
+      border-radius: 26px;
+      padding: 24px 18px 28px;
+      box-shadow: var(--shadow);
+    }
+    .sheet-tape {
+      display: inline-block;
+      background: var(--matcha-soft);
+      color: var(--matcha-dark);
+      border: 1px solid #c9dec3;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1.5px dashed var(--line);
+    }
+    .hero-badge {
+      display: inline-flex;
+      background: var(--strawberry-soft);
+      color: #b85472;
+      border: 1px solid var(--strawberry-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .hero-top h1 { margin: 10px 0 8px; font-size: 32px; line-height: 1.12; }
+    .hero-top h1 span { color: var(--matcha); }
+    .hero-top p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .hero-mascot-box {
+      background: linear-gradient(150deg, var(--strawberry-soft), var(--matcha-soft));
+      border: 1px solid var(--strawberry-border);
+      border-radius: 22px;
+      padding: 16px;
+      text-align: center;
+    }
+    .hero-mascot-box img { max-width: 210px; width: 100%; display: block; margin: 0 auto 8px; }
+    .hero-mascot-label {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--matcha-dark);
+    }
+
+    .quick-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
+    .quick-tab { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 12px; font-weight: 700; }
+
+    .section { margin-top: 24px; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .section-head h2 { margin: 0; font-size: 20px; color: var(--matcha-dark); }
+    .section-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .small-link { font-size: 12px; font-weight: 700; color: var(--strawberry); }
+
+    .categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .cat { display: flex; align-items: center; gap: 8px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; font-size: 13px; }
+    .cat-icon { font-size: 18px; }
+
+    .dot-card { background: #fff; border: 1.5px solid var(--strawberry-border); border-radius: 20px; padding: 18px; }
+    .dot-card-tape { display: inline-block; background: var(--matcha-soft); color: var(--matcha-dark); border-radius: 999px; padding: 2px 10px; font-size: 10px; font-weight: 800; margin-bottom: 8px; }
+    .dot-card h3 { margin: 0 0 10px; font-size: 17px; }
+    .dot-row { display: flex; align-items: baseline; gap: 8px; margin: 8px 0; font-size: 13px; }
+    .dot-row .dots { flex: 1; border-bottom: 1.5px dotted var(--strawberry-border); min-width: 14px; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .product-card {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(90, 62, 74, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .product-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .product-icon { color: var(--strawberry); font-size: 13px; font-weight: 800; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--matcha-soft);
+      color: var(--matcha-dark);
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+    .product-card h3 { margin: 0; font-size: 14px; line-height: 1.25; color: var(--ink); }
+    .muted { color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .price { font-weight: 800; font-size: 12px; color: var(--matcha-dark); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .card-actions .btn { padding: 8px 6px; font-size: 10px; white-space: nowrap; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(56, 44, 49, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: min(500px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--cream);
+      border: 2px solid var(--strawberry-border);
+      border-radius: 24px;
+      padding: 18px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .modal-head h3 { margin: 0; font-size: 19px; }
+    .close { border: 1px solid var(--line); background: #fff; width: 32px; height: 32px; border-radius: 999px; font-size: 18px; line-height: 1; }
+
+    .reg-section {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1.5px solid var(--strawberry-border);
+    }
+    .reg-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--matcha-dark);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .reg-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .reg-list ul {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 3px;
+      color: var(--muted);
+    }
+    .reg-bullets { list-style: disc; gap: 5px; color: var(--muted); }
+
+    .notes-box { margin: 12px 0 14px; padding: 12px; border-radius: 16px; background: #fff8fa; border: 1.5px solid var(--strawberry-border); }
+    .notes-box-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--strawberry-border); font-size: 11px; font-weight: 800; color: #b85472; }
+    .notes-badge { background: var(--strawberry); color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 9px; letter-spacing: 0.4px; }
+    .notes-list { margin: 0; padding-left: 16px; display: grid; gap: 5px; font-size: 12px; color: var(--ink); }
+
+    .plan-section-label { font-size: 12px; font-weight: 800; color: var(--matcha-dark); margin: 12px 0 8px; }
+    .plan-group { border: 1px solid var(--line); border-radius: 14px; background: #fff; margin-bottom: 8px; overflow: hidden; }
+    .plan-group-header { width: 100%; border: 0; background: var(--matcha-soft); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; color: var(--matcha-dark); font-weight: 800; font-size: 12px; }
+    .plan-group-count { display: block; font-size: 10px; font-weight: 600; color: var(--muted); }
+    .plan-group-body { display: none; padding: 6px; }
+    .plan-group.open .plan-group-body { display: grid; gap: 6px; }
+    .plan-duration-row { width: 100%; border: 1px solid var(--line); background: var(--cream); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .plan-duration-price { font-weight: 800; color: var(--matcha-dark); }
+    .hint { font-size: 11px; color: var(--muted); margin: 10px 0 0; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(12px);
+      z-index: 95;
+      background: var(--matcha-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s ease;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { text-align: center; padding: 18px 12px 8px; font-size: 12px; color: var(--muted); }
+    footer strong { display: block; font-size: 15px; color: var(--matcha-dark); }
+
+.mobilebar {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 90;
+
+  width: min(430px, calc(100% - 28px));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  gap: 4px;
+
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 24px;
+
+  background: rgba(255, 253, 249, 0.62);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+
+  box-shadow:
+    0 10px 30px rgba(90, 62, 74, 0.14),
+    0 3px 8px rgba(90, 62, 74, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.mobilebar a {
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  border-radius: 17px;
+  color: rgba(125, 109, 115, 0.85);
+  font-size: 10px;
+  font-weight: 700;
+
+  transition: 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobilebar a span {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.mobilebar a.active {
+  color: var(--matcha-dark);
+  background: rgba(231, 240, 228, 0.75);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.mobilebar a:active {
+  transform: scale(0.93);
+}
+
+.mobilebar a b {
+  position: absolute;
+  margin-left: 30px;
+  margin-top: -28px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+
+  border-radius: 999px;
+  background: var(--strawberry);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+    @media (max-width: 768px) {
+      .navlinks, .nav-cta { display: none; }
+      .mobile-prod-btn { display: inline-flex; padding: 7px 11px; font-size: 11px; }
+    }
+    @media (min-width: 769px) {
+      .hero-top { grid-template-columns: 1.2fr 0.8fr; }
+      .categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topline">୨୧ A LITTLE SOMETHING JUST FOR YOU · OPEN 07.00–00.00 WIB ୨୧</div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html">
+        <img src="./assets/mascot.png" alt="Mitcha Store">
+        <span>
+          <span class="brand-name" style="display:block">Mitcha Store</span>
+          <span class="brand-tag" style="display:block">Chosen By You ♡</span>
+        </span>
+      </a>
+
+      <nav class="navlinks">
+        <a class="active" href="./index.html">Home</a>
+        <a href="./produk.html">Pricelist</a>
+        <a href="#cara-order">How to Order</a>
+        <a href="#review-links">Review</a>
+      </nav>
+
+      <div class="navright">
+        <a class="btn btn-primary nav-cta" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat Admin ↗</a>
+        <a class="btn btn-soft mobile-prod-btn" href="./produk.html">Produk</a>
+        <a class="cart-link" href="./cart.html">🛒 <span class="count" data-cart-count>0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="main-sheet">
+      <span class="sheet-tape">✿ MITCHA STORE · OPEN 07.00–00.00 WIB ✿</span>
+
+      <section class="hero-top" id="home">
+        <div>
+          <span class="hero-badge">🍓 Matcha &amp; Berry Digital Corner</span>
+          <h1>Choose your <span>favorite treats</span> today.</h1>
+          <p>Pilih kategori atau paket layanan digital yang kamu mau, cek stok ke admin, lalu lanjutkan order dengan mudah.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://padlet.com/mitchastore/chosen-by-you-s023dhsyix7svmnco8vw" target="_blank" rel="noopener">Honest Review ↗</a>
+            <button class="btn btn-soft" type="button" id="openRegulations">Regulasi &amp; Garansi</button>
+            <a class="btn btn-berry" href="https://x.com/seontuh" target="_blank" rel="noopener">𝕏 @seontuh ♡</a>
+          </div>
+        </div>
+        <div class="hero-mascot-box">
+          <img src="./assets/mascot.png" alt="Maskot Mitcha Store">
+          <span class="hero-mascot-label">Sweet Service • Chosen By You ♡</span>
+        </div>
+      </section>
+
+      <div class="quick-tabs">
+        <a class="quick-tab" href="#categories">♡ Kategori</a>
+        <a class="quick-tab" href="#popular">✦ Menu Pilihan</a>
+        <a class="quick-tab" href="#cara-order">✦ Cara Order</a>
+        <a class="quick-tab" href="#review-links">🎀 Testimoni &amp; Contact</a>
+      </div>
+
+      <section class="section" id="categories">
+        <div class="section-head">
+          <div>
+            <h2>Pilih Kategori</h2>
+            <p>Langsung masuk ke katalog sesuai kebutuhanmu.</p>
+          </div>
+          <a class="small-link" href="./produk.html">Semua Produk ↗</a>
+        </div>
+        <div class="categories">
+          <a class="cat" href="./produk.html?category=Streaming"><span class="cat-icon">📺</span><b>Streaming</b></a>
+          <a class="cat" href="./produk.html?category=Design%20%26%20Editing"><span class="cat-icon">🎨</span><b>Design &amp; Editing</b></a>
+          <a class="cat" href="./produk.html?category=Education"><span class="cat-icon">📚</span><b>Education</b></a>
+          <a class="cat" href="./produk.html?category=Listening"><span class="cat-icon">🎧</span><b>Listening</b></a>
+          <a class="cat" href="./produk.html?category=Top%20Up%20Game"><span class="cat-icon">🎮</span><b>Top Up Game</b></a>
+          <a class="cat" href="./produk.html?category=Pulsa%20%26%20Kuota"><span class="cat-icon">📱</span><b>Pulsa &amp; Kuota</b></a>
+        </div>
+      </section>
+
+      <section class="section" id="popular">
+        <div class="section-head">
+          <div>
+            <h2>Pricelist &amp; Menu Pilihan</h2>
+            <p>Konfirmasi stok dan harga akhir ke admin sebelum pembayaran.</p>
+          </div>
+          <a class="small-link" href="./produk.html">Buka Katalog ↗</a>
+        </div>
+        <div class="dot-card">
+          <span class="dot-card-tape">✿ INFO SINGKAT</span>
+          <h3>Catatan Sebelum Order</h3>
+          <div class="dot-row"><span>Jam operasional</span><span class="dots"></span><b>07.00–00.00 WIB</b></div>
+          <div class="dot-row"><span>Estimasi proses</span><span class="dots"></span><b>Maks. 30–45 mnt</b></div>
+          <div class="dot-row"><span>Cek stok &amp; harga</span><span class="dots"></span><b>Via WhatsApp</b></div>
+        </div>
+        <div id="featuredProducts" class="product-grid" style="margin-top:14px"></div>
+      </section>
+
+      <section class="section" id="cara-order">
+        <div class="section-head">
+          <div>
+            <h2>Cara Order</h2>
+            <p>Ikuti langkah singkat berikut untuk mulai memesan.</p>
+          </div>
+        </div>
+        <div class="dot-card">
+          <div class="dot-row"><span>1. Pilih layanan di pricelist</span><span class="dots"></span><b>Katalog</b></div>
+          <div class="dot-row"><span>2. Konfirmasi stok ke admin</span><span class="dots"></span><b>WhatsApp</b></div>
+          <div class="dot-row"><span>3. Lakukan pembayaran &amp; kirim bukti</span><span class="dots"></span><b>Proses</b></div>
+        </div>
+      </section>
+
+      <section class="section" id="review-links">
+        <div class="section-head">
+          <div>
+            <h2>Testimoni &amp; Contact</h2>
+            <p>Cek ulasan pembeli atau hubungi admin secara langsung.</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat Admin (WA) ↗</a>
+          <a class="btn btn-berry" href="https://t.me/chaxium" target="_blank" rel="noopener">Testimoni (Telegram) ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="regulationsModal" class="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Regulasi &amp; Garansi</h3>
+        <button type="button" class="close" data-close-regulations aria-label="Tutup">×</button>
+      </div>
+
+      <div class="reg-section">
+        <div class="reg-title">𓂃 Regulasi Order Mitcha Store</div>
+        <ol class="reg-list">
+          <li>
+            <strong>Konfirmasi stok &amp; harga</strong>
+            <ul>
+              <li>Harga dan ketersediaan produk harus dikonfirmasi admin terlebih dahulu.</li>
+              <li>Jangan melakukan pembayaran sebelum admin memberikan konfirmasi.</li>
+              <li>Harga di pricelist bisa saja belum mencakup semua produk yang tersedia.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Estimasi pengerjaan</strong>
+            <ul>
+              <li>Estimasi proses order sekitar 30–45 menit.</li>
+              <li>Beberapa produk bisa selesai kurang dari 10 menit.</li>
+              <li>Produk tertentu seperti Turnitin bisa membutuhkan waktu lebih lama, hingga beberapa jam.</li>
+              <li>Disarankan bertanya kepada admin sebelum melakukan pemesanan.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Persetujuan regulasi</strong>
+            <ul>
+              <li>Dengan melakukan pemesanan, customer dianggap sudah membaca dan menyetujui seluruh regulasi serta S&amp;K yang berlaku.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="reg-section">
+        <div class="reg-title">𓂃 Garansi &amp; Replacement</div>
+        <ul class="reg-list reg-bullets">
+          <li>Garansi mengikuti ketentuan masing-masing aplikasi dan supplier.</li>
+          <li>Customer wajib menyimpan bukti berhasil login sebagai bukti klaim garansi.</li>
+          <li>Proses klaim garansi maksimal 7 hari.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="productModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalProductName">Detail Produk</h3>
+        <button type="button" class="close" data-close-modal aria-label="Tutup">×</button>
+      </div>
+      <p class="muted" id="modalProductDesc"></p>
+      <div id="modalProductNotes" class="notes-box"></div>
+      <h4 class="plan-section-label">1. Pilih Plan &amp; Durasi</h4>
+      <div id="packageOptions"></div>
+      <p class="hint">Harga dan ketersediaan akhir tetap dikonfirmasi admin sebelum pembayaran.</p>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Mitcha Store ♡</strong>
+    made with love &amp; a little bow · © Mitcha Store
+  </footer>
+
+  <nav class="mobilebar">
+    <a class="active" href="./index.html"><span>⌂</span>Home</a>
+    <a href="./produk.html"><span>♡</span>Products</a>
+    <a href="./cart.html"><span>🛒</span>Cart <b data-cart-count>0</b></a>
+    <a href="./pesanan.html"><span>📦</span>Orders</a>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
