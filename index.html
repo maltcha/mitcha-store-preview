@@ -484,7 +484,7 @@
           <h1>Choose your <span>favorite treats</span> today.</h1>
           <p>Pilih kategori atau paket layanan digital yang kamu mau, cek stok ke admin, lalu lanjutkan order dengan mudah.</p>
           <div class="hero-actions">
-            <button class="btn btn-soft" type="button" id="openRegulations">Regulasi &amp; Garansi</button>
+            <button class="btn btn-soft" type="button" id="openRegulations" onclick="document.getElementById('regulationsModal').classList.add('open')">Regulasi &amp; Garansi</button>
           </div>
         </div>
         <div class="hero-mascot-box">
@@ -569,7 +569,7 @@
     <div class="modal-box">
       <div class="modal-head">
         <h3>Regulasi &amp; Garansi</h3>
-        <button type="button" class="close" data-close-regulations aria-label="Tutup">×</button>
+        <button type="button" class="close" data-close-regulations aria-label="Tutup" onclick="document.getElementById('regulationsModal').classList.remove('open')">×</button>
       </div>
 
       <div class="reg-section">
@@ -641,5 +641,23 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./config.js"></script>
   <script src="./app.js"></script>
+  <script>
+    // Independent fallback for the Regulations & Warranty dialog.
+    (() => {
+      const modal = document.getElementById('regulationsModal');
+      const openButton = document.getElementById('openRegulations');
+      if (!modal || !openButton) return;
+      openButton.addEventListener('click', () => modal.classList.add('open'));
+      modal.querySelectorAll('[data-close-regulations]').forEach(button => {
+        button.addEventListener('click', () => modal.classList.remove('open'));
+      });
+      modal.addEventListener('click', event => {
+        if (event.target === modal) modal.classList.remove('open');
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') modal.classList.remove('open');
+      });
+    })();
+  </script>
 </body>
 </html>
